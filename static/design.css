@@ -1,0 +1,269 @@
+body{
+    margin: 0;
+    padding: 0;
+    background-color: #06264D;
+    font-family: 'Tomorrow', sans-serif;
+}
+
+.principal{
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.conteudo{
+    color: white;
+}
+
+.botoes a{
+    display: inline-block;
+    background-color: #23879F;
+    color: white;
+    text-decoration: none;
+    padding: 12px 28px; 
+    border-radius: 10px;
+    margin: 10px 20px;
+    font-size: 1.2rem;
+    transition: 0.4s;
+}
+
+.botoes a:hover{
+    background-color: #9ce0db;
+    color: #1D7186;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transform: translateY(-3px);
+}
+h1{
+    font-size: 6rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: 5px;
+}
+p{
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+.pagina{
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.texto{
+    color: white
+}
+.titulo{
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+.subtitulo{
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.formulario {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 30px;
+    margin-top: 30px;
+    background-color: rgba(95, 107, 107, 0.205);
+    border-radius: 20px;
+    padding: 60px;
+}
+
+
+
+.caixa{
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 40px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.03);
+}
+
+
+
+.entrada-dados-paciente {
+    display: flex;
+    gap: 30px;
+    margin: 25px 0;
+    width: 100%;
+    grid-column: 1 / 3;
+}
+
+.campo-paciente {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    text-align: left;
+}
+
+.campo-paciente label {
+    font-size: 16px;
+    color: white;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.campo-paciente input,
+.campo-paciente select {
+    width: 100%;
+    min-height: 50px;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 12px;
+    background-color: #2a8faa;
+    color: white;
+    font-size: 16px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.campo-paciente input::placeholder {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.campo-paciente input:focus,
+.campo-paciente select:focus {
+    box-shadow: 0 0 0 3px rgba(98, 218, 255, 0.25);
+}
+
+.campo-paciente select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+}
+
+.upload-box {
+    grid-column: 1/3;
+    background-color: #23879f;
+    padding: 15px 20px;
+    border-radius: 12px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.upload-label {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.upload-box input[type="file"] {
+    background-color: #1b6e82;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    color: white;
+    cursor: pointer;
+}
+
+.upload-box input[type="file"]:hover {
+    background-color: #155b6c;
+}
+
+
+.botao-envio {
+    grid-column: 1 / 3;
+    justify-self: center;
+    display: block;
+    margin: 20px auto 0 auto;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #3a9fb3, #5fd3e6);
+    box-shadow: 0 4px 15px rgba(76, 201, 217, 0.3);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 1.2em;
+    transition: 0.4s;
+    border: none;
+}
+
+.botao-envio:hover{
+    background-color: #9ce0db;
+    color: #1D7186;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transform: translateY(-3px);
+}
+
+
+.mensagem-erro {
+    margin-top: 20px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background-color: rgba(255, 77, 77, 0.15);
+    border: 1px solid rgba(255, 77, 77, 0.4);
+    color: #ffd6d6;
+}
+
+.mensagem-sucesso {
+    margin-top: 20px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background-color: rgba(95, 211, 230, 0.15);
+    border: 1px solid rgba(95, 211, 230, 0.4);
+    color: white;
+}
+
+.features-box,
+.resultados {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: white;
+}
+
+.features-box {
+    margin-top: 25px;
+    padding: 24px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(95, 211, 230, 0.18);
+    color: white;
+    text-align: left;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.features-box h3 {
+    font-size: 24px;
+    margin-bottom: 18px;
+    color: #5fd3e6;
+}
+
+.features-box p {
+    font-size: 18px;
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.info-app {
+    display: block;
+    margin: 30px auto 25px auto;
+    padding: 24px 28px;
+    max-width: 900px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(95, 211, 230, 0.18);
+    border-radius: 18px;
+    color: white;
+    text-align: left;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.info-app-titulo {
+    font-size: 26px;
+    margin-bottom: 16px;
+    color: #5fd3e6;
+}
+
+.info-app p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 12px 0;
+    color: rgba(255, 255, 255, 0.92);
+}

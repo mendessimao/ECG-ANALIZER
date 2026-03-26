@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='design.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tomorrow:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="caixa">
+    <section class="pagina">
+    <div class="texto"> 
+        <h1 class = "titulo">Análise de Risco Cardíaco</h1>
+        <p class="subtitulo">Carrega aqui os ficheiros do teu ECG. (.dat e .hea)</p>
+
+        <form class="formulario" action="/prever" method="POST" enctype="multipart/form-data">
+
+            <div class="entrada-dados-paciente">
+                <div class="campo-paciente">
+                    <label for="idade">Idade</label>
+                    <input type="number" id="idade" name="idade" min="0" max="120" placeholder="Ex: 45" required>
+                </div>
+
+                <div class="campo-paciente">
+                    <label for="sexo">Sexo</label>
+                        <select id="sexo" name="sexo" required>
+                            <option value="" disabled selected>Selecionar</option>
+                            <option value="0">Masculino</option>
+                            <option value="1">Feminino</option>
+                        </select>
+                </div>
+            </div>
+            
+            <div class="upload-box">
+                <label class="upload-label">📄 Ficheiro .dat</label>
+                <input type="file" name="ficheiro_dat" accept=".dat" required>
+            </div>
+
+            <div class="upload-box">
+                <label class="upload-label">📄 Ficheiro .hea</label>
+                <input type="file" name="ficheiro_hea" accept=".hea" required>
+            </div>
+            <button class="botao-envio" type="submit">Analisar</button>
+        </form>
+
+        <!-- ERRO -->
+
+        {% if erro %}
+            <div class="mensagem-erro">
+                <p>{{ erro }}</p>
+            </div>
+        {% endif %}
+
+        <!-- MENSAGEM -->
+
+        {% if mensagem %}
+            <div class="mensagem-sucesso">
+                <p>{{ mensagem }}</p>
+            </div>
+        {% endif %}
+
+        <!-- RESULTADOS -->
+
+        {% if previsao is defined %}
+            <div class="resultados">
+                <h2>Resultado</h2>
+
+                <p><strong>Probabilidade:</strong> {{ (probabilidade * 100) | round(2) }}%</p>
+                <p><strong>Risco cardíaco:</strong> {{ risco }}%</p>
+
+                <p>
+                    <strong>Classificação:</strong>
+                    {% if categoria == "Baixo risco" %}
+                        🟢 {{ categoria }}
+                    {% elif categoria == "Risco intermédio" %}
+                        🟡 {{ categoria }}
+                    {% else %}
+                        🔴 {{ categoria }}
+                    {% endif %}
+                </p>
+            </div>
+
+        {% if features %}
+            <div class="features-box">
+                <h3>Indicadores analisados</h3>
+
+                <p><strong>FC média:</strong> {{ features.fc_media }} bpm</p>
+                <p><strong>FC percentil 95:</strong> {{ features.fc_percentil95 }} bpm</p>
+                <p><strong>SDNN:</strong> {{ features.sdnn_ms }} ms</p>
+                <p><strong>RMSSD:</strong> {{ features.rmssd_ms }} ms</p>
+            </div>
+        {% endif %}       
+    {% endif %}
+    </section>
+    </div>
+</body>
+</html>
