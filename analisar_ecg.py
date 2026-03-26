@@ -8,7 +8,7 @@ import joblib
 PASTA_FICHEIROS="ficheiros"
 os.makedirs(PASTA_FICHEIROS, exist_ok=True)
 
-MODEL_PATH = "app/modelo_risco.pkl"  
+MODEL_PATH = "modelo_risco.pkl"  
 
 
 def processar_dados_p(idade, sexo, ficheiro_dat, ficheiro_hea):
